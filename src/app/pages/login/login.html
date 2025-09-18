@@ -1,0 +1,56 @@
+<div class="d-flex justify-content-center align-items-center vh-100 bg-light">
+  <div class="card p-4 shadow" style="max-width: 400px; width: 100%">
+    <h2 class="text-center mb-4">Login</h2>
+
+    <form (ngSubmit)="onLogin()" #loginForm="ngForm" novalidate>
+      <!-- Email -->
+      <div class="mb-3">
+        <input
+          type="email"
+          [(ngModel)]="email"
+          name="email"
+          class="form-control"
+          placeholder="Email"
+          required
+          #emailInput="ngModel"
+          [ngClass]="{
+            'is-invalid': emailInput.invalid && emailInput.touched,
+            'is-valid': emailInput.valid
+          }"
+        />
+        <div *ngIf="emailInput.invalid && emailInput.touched" class="invalid-feedback">
+          Please enter a valid email.
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3">
+        <input
+          type="password"
+          [(ngModel)]="password"
+          name="password"
+          class="form-control"
+          placeholder="Password"
+          required
+          minlength="6"
+          #passwordInput="ngModel"
+          [ngClass]="{
+            'is-invalid': passwordInput.invalid && passwordInput.touched,
+            'is-valid': passwordInput.valid
+          }"
+        />
+        <div *ngIf="passwordInput.invalid && passwordInput.touched" class="invalid-feedback">
+          Password must be at least 6 characters.
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" class="btn btn-danger w-100" [disabled]="loginForm.invalid">
+        Login
+      </button>
+    </form>
+
+    <!-- Error message from backend/login -->
+    <p *ngIf="error" class="text-danger mt-2 text-center">{{ error }}</p>
+  </div>
+</div>
